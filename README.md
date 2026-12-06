@@ -10,6 +10,8 @@ makes and how you would measure it.
 > Built by [Paulo Faulstich](https://paulofaulstich.com), a product manager who still builds.
 > Nothing here moves real money. Sandboxes, test networks and simulated rails only.
 
+**[Get each new recipe by email](https://fintech-cookbook.beehiiv.com/subscribe)**, one every two weeks.
+
 ## What counts as a recipe
 
 A recipe gets in if it does two things:
@@ -38,7 +40,7 @@ Every recipe has the same parts:
 | 4 | Reconciliation exceptions agent: a ledger against the Stripe sandbox | Agents and integrations | Coming 31 Jan 2027 |
 | 5 | An agent that pays for an API through x402, inside a budget | Agentic payments | Coming 14 Feb 2027 |
 
-New recipes come out every two weeks.
+New recipes come out every two weeks. [Subscribe](https://fintech-cookbook.beehiiv.com/subscribe) to get them by email.
 
 ## Shared building blocks
 
