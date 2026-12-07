@@ -1,9 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-lockup-dark.svg">
-  <img src="assets/brand/logo-lockup.svg" alt="Fintech Cookbook" width="280">
-</picture>
-
-**Runnable recipes for products that move money.**
+<img src="assets/brand/readme-banner.png" alt="Fintech Cookbook: runnable recipes for products that move money." width="100%">
 
 Each recipe is a small, working piece of financial software: a refund agent with limits, merchant
 onboarding with sanctions screening, a cross-border payout, a reconciliation agent. Each one runs with
