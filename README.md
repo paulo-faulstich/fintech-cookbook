@@ -1,7 +1,7 @@
 <img src="assets/brand/readme-banner.png" alt="Fintech Cookbook: runnable recipes for products that move money." width="100%">
 
 Each recipe is a small, working piece of financial software: a refund agent with limits, merchant
-onboarding with sanctions screening, a cross-border payout, a reconciliation agent. Each one runs with
+sanctions screening against the real OFAC list, a cross-border payout, a reconciliation agent. Each one runs with
 one command on fake data or a sandbox, and explains the product decision behind it and how to measure
 whether it worked.
 
@@ -36,7 +36,7 @@ What a recipe uses, such as an AI agent, a stablecoin or a sandbox, is a tag, no
 
 | Recipe | What it shows | Tags |
 |---|---|---|
-| [Merchant onboarding with sanctions screening](recipes/compliance/merchant-kyb) | Clearing noisy name matches on two facts cut the review queue from 65 to 11 of 200 applications, with no sanctioned merchant approved | `sanctions` `onboarding` |
+| [Sanctions screening for merchants](recipes/compliance/sanctions-screening) | Screens merchants and owners against the real OFAC SDN and UK Sanctions List, clears noisy matches on two facts, rescreens live merchants daily, and an agent drafts the reviewer's memo | `sanctions` `ofac` `ai-agent` |
 
 ### Next up
 

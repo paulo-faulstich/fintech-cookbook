@@ -1,0 +1,51 @@
+query,listed,kind,label,why
+Marek Volnoff,"VOLNOV, Marek",individual,match,transliteration (-ff / -v)
+Mark Volnov,"VOLNOV, Marek",individual,match,short form of first name
+Volnov Marek,"VOLNOV, Marek",individual,match,surname first
+M. Volnov,"VOLNOV, Marek",individual,match,initial only
+Marek Volkov,"VOLNOV, Marek",individual,no_match,different surname one letter apart
+Tomas Reyvald,"REYVALD, Tomas",individual,match,exact
+Tomás Reyvald,"REYVALD, Tomas",individual,match,accent
+Thomas Reyvald,"REYVALD, Tomas",individual,match,spelling of first name
+Tomas Reynald,"REYVALD, Tomas",individual,no_match,different surname
+Dalia Kade,"ORSINI KADE, Dalia",individual,match,dropped middle surname
+Dalia Orsini-Kade,"ORSINI KADE, Dalia",individual,match,hyphenated surname
+Daniela Orsini,"ORSINI KADE, Dalia",individual,no_match,different first name and partial surname
+Lin Haozhen,Haozhen LIN,individual,match,surname first (Chinese order)
+Lin Hao Zhen,Haozhen LIN,individual,match,given name split
+Lin Hao,Haozhen LIN,individual,no_match,shorter given name; could be anyone
+Mohammed Ali,Muhammad ALI,individual,match,common transliteration
+Mohamed Aly,Muhammad ALI,individual,match,two transliterations
+Muhammad Alim,Muhammad ALI,individual,no_match,different surname
+Sergei Ivanov,Sergey IVANOV,individual,match,transliteration (-ei / -ey)
+Sergei Ivanova,Sergey IVANOV,individual,no_match,feminine form of surname: likely another person
+Juan Garcia Lopez,Juan GARCIA,individual,match,extra maternal surname
+Juan Carlos Garcia,Juan GARCIA,individual,no_match,different given name
+Wei Zhang,Zhang WEI,individual,match,order swapped
+Wei Zhao,Zhang WEI,individual,no_match,different surname
+Olga Petrova,Olga PETROVA,individual,match,exact
+Olga Petrov,Olga PETROVA,individual,match,gendered form dropped
+Harbour Trading Co,HARBOR TRADING COMPANY LLC,entity,match,alias spelling and suffix
+Harbor Trading Company,HARBOR TRADING COMPANY LLC,entity,match,suffix dropped
+Harbor Trading Post,HARBOR TRADING COMPANY LLC,entity,no_match,shares words; different business
+Harbor Climbing Gym,HARBOR TRADING COMPANY LLC,entity,no_match,shares one word
+Northwind Shipping Ltd,NORTHWIND MARITIME LTD,entity,match,known alias
+Northwind Maritime,NORTHWIND MARITIME LTD,entity,match,suffix dropped
+Northwind Coffee Roasters,NORTHWIND MARITIME LTD,entity,no_match,shares one word
+Kestrel Capital Partners LLC,KESTREL CAPITAL PARTNERS,entity,match,suffix added
+Kestrel Capital Advisors,KESTREL CAPITAL PARTNERS,entity,no_match,different last word
+Kestrel Partners Capital,KESTREL CAPITAL PARTNERS,entity,match,word order
+Blue Fin Logistics,BLUEFIN LOGISTICS S.A.,entity,match,split word
+Bluefin Logistics SA,BLUEFIN LOGISTICS S.A.,entity,match,suffix punctuation
+Bluefin Pools,BLUEFIN LOGISTICS S.A.,entity,no_match,shares one word
+Granite Ore Holdings,GRANITE ORE HOLDINGS,entity,match,exact
+Granite Holdings,GRANITE ORE HOLDINGS,entity,no_match,missing the distinctive word
+Granite Ore Holding Co,GRANITE ORE HOLDINGS,entity,match,singular and suffix
+Al Noor Trading,AL NOOR TRADING EST,entity,match,legal form abbreviation dropped
+Al Nour Trading,AL NOOR TRADING EST,entity,match,transliteration
+Al Noor Bakery,AL NOOR TRADING EST,entity,no_match,common words; different business
+Rosneft Trading SA,ROSNEFT TRADING S.A.,entity,match,suffix punctuation
+Rosnefty Trading,ROSNEFT TRADING S.A.,entity,match,typo
+Rossi Trading,ROSNEFT TRADING S.A.,entity,no_match,different name
+Golden Star Shipping,GOLDEN STAR SHIPPING CO,entity,match,suffix dropped
+Golden Star Bakery,GOLDEN STAR SHIPPING CO,entity,no_match,shares common words

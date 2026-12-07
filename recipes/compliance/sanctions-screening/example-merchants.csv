@@ -1,0 +1,6 @@
+id,business,country,established,mcc,owner_name,owner_country,owner_dob,owner_pct
+m1,Bluebird Bakery LLC,United States,2019,5462,Ana Silva,United States,1988-04-12,100
+m2,Harbour Trading Co,Panama,2014,5999,Rafael Mendes,Panama,1979-07-07,100
+m3,Cedar Dental Group,United States,2012,8021,Hana Kim,United States,1976-10-10,70
+m3,Cedar Dental Group,United States,2012,8021,Ivan Lopez,United States,1979-01-22,30
+m4,Lumen Hot Yoga,Canada,2020,7997,Marek Volnov,Canada,1993-08-25,100

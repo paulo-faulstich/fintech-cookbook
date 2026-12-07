@@ -1,0 +1,30 @@
+# Downloads the OFAC SDN and UK Sanctions List every morning and reports what changed since yesterday.
+# The snapshots live in the Actions cache, not in the repo. The report is in each run's summary.
+name: sanctions lists
+on:
+  schedule:
+    - cron: "17 11 * * *"   # 11:17 UTC, after OFAC's usual overnight publication
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: recipes/compliance/sanctions-screening
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: recipes/compliance/sanctions-screening/data/lists
+          key: sanctions-lists-${{ github.run_id }}
+          restore-keys: sanctions-lists-
+      - name: Download, diff and rescreen
+        run: |
+          make update-lists | tee report.txt
+          { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep only the last 14 snapshots
+        run: ls -1 data/lists/*.json | head -n -14 | xargs -r rm
