@@ -13,7 +13,7 @@ whether it worked.
 > By [Paulo Faulstich](https://paulofaulstich.com), product leader in payments and fintech with roots in
 > software engineering, and co-founder of two acquired startups.
 
-**[Get each new recipe by email](https://fintech-cookbook.beehiiv.com/subscribe)**, one every two weeks.
+**[Get each new recipe by email](https://paulofaulstich.com/fintech-cookbook/)**, one every two weeks.
 
 ## What counts as a recipe
 
@@ -49,7 +49,7 @@ What a recipe uses, such as an AI agent, a stablecoin or a sandbox, is a tag, no
 | Reconciliation exceptions agent: a ledger against the Stripe sandbox | `ledger/reconciliation-exceptions` | `ai-agent` `stripe` |
 | An agent that pays for an API through x402, inside a budget | `payments/agent-pays-api` | `ai-agent` `x402` |
 
-New recipes come out every two weeks. [Subscribe](https://fintech-cookbook.beehiiv.com/subscribe) to get them by email.
+New recipes come out every two weeks. [Subscribe](https://paulofaulstich.com/fintech-cookbook/) to get them by email.
 
 ## Shared building blocks
 
