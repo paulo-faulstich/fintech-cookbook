@@ -1,4 +1,7 @@
-# fintech-cookbook
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-lockup-dark.svg">
+  <img src="assets/brand/logo-lockup.svg" alt="Fintech Cookbook" width="420">
+</picture>
 
 **Runnable recipes for products that move money.**
 
