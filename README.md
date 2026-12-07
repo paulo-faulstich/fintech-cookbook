@@ -34,12 +34,15 @@ Recipes live in a folder named after the business domain they belong to, meaning
 the problem at a fintech: `payments`, `payouts`, `compliance`, `ledger`, `banking`, `credit`, `wallets`.
 What a recipe uses, such as an AI agent, a stablecoin or a sandbox, is a tag, not a folder.
 
+| Recipe | What it shows | Tags |
+|---|---|---|
+| [Merchant onboarding with sanctions screening](recipes/compliance/merchant-kyb) | Clearing noisy name matches on two facts cut the review queue from 65 to 11 of 200 applications, with no sanctioned merchant approved | `sanctions` `onboarding` |
+
 ### Next up
 
 | Recipe | Folder | Tags |
 |---|---|---|
 | Refund agent with limits: acts alone or asks for approval, with an audit trail and evals | `payments/refund-agent` | `ai-agent` |
-| Merchant onboarding with sanctions screening, measured by time to first payment | `compliance/merchant-kyb` | |
 | Cross-border payout from Brazil to the US, through a stablecoin on a test network | `payouts/brazil-to-us` | `stablecoin` |
 | Reconciliation exceptions agent: a ledger against the Stripe sandbox | `ledger/reconciliation-exceptions` | `ai-agent` `stripe` |
 | An agent that pays for an API through x402, inside a budget | `payments/agent-pays-api` | `ai-agent` `x402` |
