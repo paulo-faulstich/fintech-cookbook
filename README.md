@@ -1,14 +1,14 @@
 # fintech-cookbook
 
-**Runnable recipes for moving, holding and lending money — not trading.**
+**Runnable recipes for products that move money.**
 
 Each recipe is a small, working piece of financial software: a refund agent with limits, merchant
-onboarding with sanctions screening, a cross-border payout, a reconciliation agent. Every one runs with
-one command on fake data or a sandbox, can be read in 30 minutes, and says which product decision it
-makes and how you would measure it.
+onboarding with sanctions screening, a cross-border payout, a reconciliation agent. Each one runs with
+one command on fake data or a sandbox, and explains the product decision behind it and how to measure
+whether it worked.
 
-> Built by [Paulo Faulstich](https://paulofaulstich.com), a product manager who still builds.
-> Nothing here moves real money. Sandboxes, test networks and simulated rails only.
+**By Paulo Faulstich.** Software engineer turned product leader in payments and fintech, and co-founder
+of two startups that were later acquired.
 
 **[Get each new recipe by email](https://fintech-cookbook.beehiiv.com/subscribe)**, one every two weeks.
 
@@ -32,13 +32,19 @@ Every recipe has the same parts:
 
 ## Recipes
 
-| # | Recipe | Category | Status |
-|---|---|---|---|
-| 1 | Refund agent with limits: acts alone or asks for approval, with an audit trail and evals | Agents and building blocks | Coming 20 Dec 2026 |
-| 2 | Merchant KYB with OFAC screening, and time to first payment as the metric | Compliance and identity | Coming 3 Jan 2027 |
-| 3 | Brazil to US payout: Pix to USDC on a test network to ACH, with Pix and ACH simulated | Rails and stablecoins | Coming 17 Jan 2027 |
-| 4 | Reconciliation exceptions agent: a ledger against the Stripe sandbox | Agents and integrations | Coming 31 Jan 2027 |
-| 5 | An agent that pays for an API through x402, inside a budget | Agentic payments | Coming 14 Feb 2027 |
+Recipes live in a folder named after the business domain they belong to, meaning the team that would own
+the problem at a fintech: `payments`, `payouts`, `compliance`, `ledger`, `banking`, `credit`, `wallets`.
+What a recipe uses, such as an AI agent, a stablecoin or a sandbox, is a tag, not a folder.
+
+### Next up
+
+| Recipe | Folder | Tags |
+|---|---|---|
+| Refund agent with limits: acts alone or asks for approval, with an audit trail and evals | `payments/refund-agent` | `ai-agent` |
+| Merchant onboarding with sanctions screening, measured by time to first payment | `compliance/merchant-kyb` | |
+| Cross-border payout from Brazil to the US, through a stablecoin on a test network | `payouts/brazil-to-us` | `stablecoin` |
+| Reconciliation exceptions agent: a ledger against the Stripe sandbox | `ledger/reconciliation-exceptions` | `ai-agent` `stripe` |
+| An agent that pays for an API through x402, inside a budget | `payments/agent-pays-api` | `ai-agent` `x402` |
 
 New recipes come out every two weeks. [Subscribe](https://fintech-cookbook.beehiiv.com/subscribe) to get them by email.
 
@@ -59,10 +65,14 @@ make test    # the library's tests
 ## Layout
 
 ```
-lib/cookbook/        shared ledger and fake data
-recipes/_template/   copy this to start a recipe
-recipes/<nn>-<name>/ one folder per recipe
+lib/cookbook/               shared ledger and fake data
+recipes/_template/          copy this to start a recipe
+recipes/<domain>/<name>/    one folder per recipe, grouped by business domain
 ```
+
+## Safety
+
+Nothing here moves real money. Recipes run on fake data, public sandboxes and test networks only.
 
 ## Contributing
 

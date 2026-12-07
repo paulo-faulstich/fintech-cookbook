@@ -1,6 +1,6 @@
-# NN · Recipe name
+# Recipe name
 
-`Category · Keyword · Keyword`
+`domain` · `tag` · `tag`
 
 One sentence: what this recipe does, for whom.
 

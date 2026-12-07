@@ -6,7 +6,9 @@ a recipe.
 
 For code:
 
-- One recipe per folder, copied from `recipes/_template`.
+- One recipe per folder, copied from `recipes/_template` into `recipes/<domain>/<name>`. The domain is the
+  team that would own the problem (payments, payouts, compliance, ledger, banking, credit, wallets); an AI
+  agent, a stablecoin or a sandbox is a tag in the README index, not a folder.
 - `make demo` and `make test` must work from a clean checkout.
 - Fake data or a public sandbox only. No real credentials, account numbers or customer data.
 - Amounts in integer minor units (cents), never floats.
