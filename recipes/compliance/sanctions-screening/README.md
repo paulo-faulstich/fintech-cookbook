@@ -9,11 +9,13 @@ make demo            # no network, no account
 make update-lists    # downloads the real lists and shows what changed
 ```
 
-<!-- GIF of the demo goes here. -->
+![make demo after make update-lists, run on 7 December 2026](demo.gif)
+
+_`make demo` after `make update-lists`, on the lists downloaded 7 December 2026. Without the download it runs on invented fixtures in the same format._
 
 ## The problem
 
-A payment platform cannot let a sanctioned business or person take payments through it, so every merchant and every owner is screened before going live, and again whenever the lists change. Name screening is noisy: the lists hold thousands of names in many spellings, and plenty of honest merchants share a word or a whole name with someone on them. The usual answer is to send every match to a person. It is safe, and it is why a bakery waits a day for its first sale. The other half of the job, rescreening merchants who are already live, is the part most teams do by hand or not at all.
+A payment platform cannot let a sanctioned business or person take payments through it, so every merchant and every owner is screened before going live, and again whenever the lists change. Name screening is noisy: the two lists hold more than 26,000 entries in many spellings, and plenty of honest merchants share a word or a whole name with someone on them. The usual answer is to send every match to a person. It is safe, and it is why a bakery waits a day for its first sale. The other half of the job, rescreening merchants who are already live, is the part most teams do by hand or not at all.
 
 ## What it does
 
