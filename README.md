@@ -7,8 +7,8 @@ onboarding with sanctions screening, a cross-border payout, a reconciliation age
 one command on fake data or a sandbox, and explains the product decision behind it and how to measure
 whether it worked.
 
-**By Paulo Faulstich.** Software engineer turned product leader in payments and fintech, and co-founder
-of two startups that were later acquired.
+**By Paulo Faulstich.** Product leader in payments and fintech with roots in software engineering, and
+co-founder of two acquired startups.
 
 **[Get each new recipe by email](https://fintech-cookbook.beehiiv.com/subscribe)**, one every two weeks.
 
