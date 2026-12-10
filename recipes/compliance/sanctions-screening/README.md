@@ -13,14 +13,20 @@ make update-lists    # downloads the real lists and shows what changed
 
 _`make demo` after `make update-lists`, on the lists downloaded 7 December 2026. Without the download it runs on invented fixtures in the same format._
 
+The story behind this recipe, in plain language: [The dog that tripped a sanctions check](https://fintech-cookbook.beehiiv.com/p/recipe-1-the-dog-that-tripped-a-sanctions-check).
+
 ## The problem
 
-A payment platform cannot let a sanctioned business or person take payments through it, so every merchant and every owner is screened before going live, and again whenever the lists change. Name screening is noisy: the two lists hold more than 26,000 entries in many spellings, and plenty of honest merchants share a word or a whole name with someone on them. The usual answer is to send every match to a person. It is safe, and it is why a bakery waits a day for its first sale. The other half of the job, rescreening merchants who are already live, is the part most teams do by hand or not at all.
+A payment platform cannot do business with the people and companies on government sanctions lists, so it compares names against those lists. The check runs when a business signs up to accept payments, as one step of KYB (know your business), and again whenever the lists change.
+
+Names are a noisy signal. The two lists here hold more than 26,000 records in many spellings, and plenty of honest merchants share a word or a whole name with someone on them. One [2024 study](https://www.frontiersin.org/articles/10.3389/frai.2024.1374323/full) puts false alarms above 90% of alerts. In 2016 a bank held a man's payment to his dog walker because the memo named his dog, Dash, which looked too much like Daesh.
+
+The usual answer is to send every match to a person. It is safe, and it means an honest business waits a day for its first sale when nothing is wrong. This recipe tests whether a better rule can cut the false alarms without letting a sanctioned applicant through. The other half of the job, rescreening merchants who are already live, is the part most teams do by hand or not at all.
 
 ## What it does
 
 1. **Downloads the real lists.** It reads OFAC's SDN files (names, aliases and addresses, joined on their shared ID) and the UK Sanctions List, which since 28 January 2026 is the only source of UK designations. Everything is normalized into one shape and saved as a dated snapshot.
-2. **Screens each application.** The business and every owner are matched by name, with accents, punctuation, legal suffixes and word order removed. Each match is then compared with two facts on file: country, and date of birth (for a person) or year established (for a business).
+2. **Screens each application.** The business and every owner are matched by name, with accents, punctuation, legal suffixes and word order removed. Each match is then compared with two facts on file: country, and birth year (for a person) or year established (for a business). Dates are compared on the year, so a typo in the day cannot clear anyone.
 3. **Decides.**
    - **Blocked:** a close match with nothing disagreeing.
    - **Cleared automatically, with the reason written down:** both facts disagree.
@@ -39,9 +45,9 @@ The applicants are invented. The lists are real after `make update-lists`; befor
 
 The alternative was the common default: every match goes to a person. It is safe, but most of what it sends is noise, and each one costs the merchant a day. Three rules keep the shortcut safe:
 
-- **A missing fact never clears.** If the birth date is blank, a person looks.
-- **A fact the list does not have never clears.** Many list entries carry no birth date or founding year, so those matches always reach a person.
-- **One differing fact is not enough.** The demo's Tidewater Imports has an owner with the same name and birth date as a listed person; only the country differs, so it goes to a person.
+- **A missing fact never clears.** If the date of birth is blank, a person looks.
+- **A fact the list does not have never clears.** Many list entries carry no birth year or founding year, so those matches always reach a person.
+- **One differing fact is not enough.** The demo's Tidewater Imports has an owner with the same name and birth year as a listed person; only the country differs, so it goes to a person.
 
 ## How you would know it works
 
@@ -54,7 +60,7 @@ Measured on 200 invented applicants against the lists downloaded on 2026-12-07 (
 | Median hours to first payment | Review time, if any, plus the merchant's own time to a first sale | 24 | 18 |
 | Sanctioned approved (guardrail) | Planted true matches approved by the policy | `0` | `0` |
 
-Clearing on two facts cuts the review queue from 57 to 18 and the median time to first payment from 24 to 18 hours, with no sanctioned applicant approved. A review is assumed to take 26 hours, one business day. The guardrail is also a test: across 30 seeds, no planted true match is approved under either policy.
+Clearing on two facts cuts the review queue by about two thirds, from 57 to 18, and the median time to first payment from 24 to 18 hours, with no sanctioned applicant approved. A review is assumed to take 26 hours, one business day. The guardrail is also a test: across 30 seeds, no planted true match is approved under either policy.
 
 **The matcher, on hard cases.** `make eval` scores the name matcher on 50 labelled pairs, covering transliterations, word order, initials, legal suffixes and lookalike businesses. At the 0.80 threshold it catches 85% of true matches and raises a false alarm on 41% of the non-matches. At 0.90 it catches 70%, with 18% false alarms. That is the honest cost of using Python's `difflib`: the misses are mostly transliterations like Mohamed Aly and Muhammad Ali, and names with an extra or missing surname. A production matcher closes that gap, and this file is how you would prove it did.
 
